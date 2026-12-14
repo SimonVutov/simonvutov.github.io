@@ -5,15 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
-            content="Simon Vutov is a University of Waterloo Computer Engineering student building reliable software across satellite firmware, real-time data, backend systems, and simulation."
+            content="Simon Vutov is a University of Waterloo Computer Engineering student working in C++, C, Linux systems, firmware, and AI/search applications. Available for Summer 2027 internships."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://simonvutov.github.io/" />
         <meta property="og:title" content="Simon Vutov — Software, Systems & Firmware" />
-        <meta property="og:description" content="Computer Engineering at Waterloo. Building reliable software from browser interfaces to satellite firmware." />
+        <meta property="og:description" content="Computer Engineering at Waterloo. C++, C, systems, firmware, and AI/search applications. Available Summer 2027." />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Simon Vutov — Software, Systems & Firmware" />
-        <meta name="twitter:description" content="Computer Engineering at Waterloo. Building reliable software from browser interfaces to satellite firmware." />
+        <meta name="twitter:description" content="Computer Engineering at Waterloo. C++, C, systems, firmware, and AI/search applications. Available Summer 2027." />
         <link rel="canonical" href="https://simonvutov.github.io/" />
         <title>Simon Vutov</title>
         <link rel="icon" href="icon.png" />
@@ -26,7 +26,7 @@
         <main>
             <section class="hero" id="top">
                 <div class="hero-inner">
-                    <p class="availability"><span aria-hidden="true"></span>Open to Winter 2027 software, systems, and firmware internships</p>
+                    <p class="availability"><span aria-hidden="true"></span>Open to Summer 2027 software, systems, and firmware internships</p>
                     <h1 class="hero-name">Simon Vutov</h1>
                     <p class="hero-line">
                         <span id="typing-word">Shipping</span>
@@ -59,6 +59,12 @@
                             <span>Email</span>
                         </a>
                     </nav>
+                    <nav class="section-nav" aria-label="Explore the portfolio">
+                        <span class="section-nav-label">Jump to:</span>
+                        <a href="#experience-section">Experience <span aria-hidden="true">↓</span></a>
+                        <a href="#projects-section">Projects <span aria-hidden="true">↓</span></a>
+                        <a href="#github-activity">GitHub activity <span aria-hidden="true">↓</span></a>
+                    </nav>
                 </div>
 
                 <a class="scroll-cue" href="#work" aria-label="Scroll to work">
@@ -71,22 +77,23 @@
                     <section class="intro">
                         <div>
                             <p class="section-kicker">Now</p>
-                            <h2>Building across firmware, data, backend, and simulation.</h2>
+                            <h2>Systems, infrastructure, and AI applications.</h2>
                         </div>
                         <div class="intro-copy">
                             <p>
-                                I build reliable systems across firmware, backend infrastructure,
-                                real-time data, and simulation.
+                                I'm a third-year Computer Engineering student at the University of
+                                Waterloo. My strongest languages are C++ and C, and I've completed
+                                three software engineering co-ops.
                             </p>
                             <p>
-                                Most recently, I shipped cross-stack product infrastructure at Deephaven
-                                and security-critical transaction safeguards at BitGo. I currently develop
-                                flight software and ground-station tooling with UW Orbital.
+                                At Deephaven, BitGo, and GenerativeModels.AI, I worked on developer
+                                tools, wallet infrastructure, and semantic search. I also develop
+                                satellite firmware and ground-station tooling with UW Orbital.
                             </p>
                             <p>
-                                I gravitate toward difficult technical work where correctness and
-                                performance matter, from embedded software and C++ libraries to data
-                                tools and physics simulations.
+                                I enjoy work where correctness and performance matter: Linux systems,
+                                C++ libraries, graph algorithms, retrieval, and neural networks.
+                                I'm looking for a Summer 2027 internship in the U.S. or Canada.
                             </p>
                         </div>
                     </section>
@@ -102,20 +109,70 @@
                         <div id="contributions" class="contribution-grid"></div>
                     </section>
 
-                    <section>
+                    <section id="experience-section" aria-labelledby="experience-heading">
                         <div class="section-head">
-                            <p class="section-kicker">Experience</p>
-                            <h2>Shipped Work</h2>
+                            <div>
+                                <p class="section-kicker">Teams I've worked with</p>
+                                <h2 id="experience-heading">Experience</h2>
+                            </div>
                         </div>
                         <div id="experience" class="timeline"></div>
                     </section>
 
-                    <section>
+                    <section id="projects-section" aria-labelledby="projects-heading">
                         <div class="section-head">
-                            <p class="section-kicker">Projects</p>
-                            <h2>Things I Build</h2>
+                            <div>
+                                <p class="section-kicker">Projects</p>
+                                <h2 id="projects-heading">Things I Build</h2>
+                            </div>
+                            <a class="section-link" href="https://github.com/SimonVutov?tab=repositories" target="_blank" rel="noreferrer">More projects on GitHub ↗</a>
                         </div>
                         <div id="projects" class="project-grid"></div>
+                    </section>
+
+                    <section aria-labelledby="foundations-heading">
+                        <div class="section-head">
+                            <div>
+                                <p class="section-kicker">Education & exploration</p>
+                                <h2 id="foundations-heading">Technical foundations</h2>
+                            </div>
+                        </div>
+                        <div class="project-grid">
+                            <article class="project-card">
+                                <h3>C++ and Linux systems</h3>
+                                <div class="project-rule"></div>
+                                <p class="project-meta">University of Waterloo · Computer Engineering</p>
+                                <p>
+                                    ECE 252: C/Linux threads, processes, shared memory, and synchronization.
+                                    ECE 250: C++ dynamic arrays, hashing, trees, and graph traversal.
+                                    ECE 222 and ECE 204 add computer architecture and numerical methods.
+                                </p>
+                            </article>
+                            <article class="project-card">
+                                <h3>Neural networks and regularization</h3>
+                                <div class="project-rule"></div>
+                                <p class="project-meta">IB extended essay · Independent ML projects</p>
+                                <p>
+                                    Investigated dropout, L2 regularization, and data augmentation
+                                    for my high-school IB extended essay. Continued exploring neural
+                                    networks through C++ training in CPPNN and a PyTorch transformer
+                                    in miniGPT.
+                                </p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section id="github-activity" aria-labelledby="github-activity-heading">
+                        <div class="section-head">
+                            <div>
+                                <p class="section-kicker">On GitHub</p>
+                                <h2 id="github-activity-heading">Recent public activity</h2>
+                            </div>
+                            <a class="section-link" href="https://github.com/SimonVutov" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+                        </div>
+                        <p id="github-activity-status" class="github-activity-status" role="status">Recent public pushes and pull requests.</p>
+                        <ul id="github-activity-list" class="github-activity-list"></ul>
+                        <noscript><p class="github-activity-status">Browse my latest work using the GitHub profile link above.</p></noscript>
                     </section>
 
                     <section class="split">
@@ -154,8 +211,10 @@
                                 <span>nationals-level ultimate, 2022-23</span>
                             </div>
                             <div>
-                                <strong>260k+</strong>
-                                <span>YouTube views</span>
+                                <a class="stat-link" href="https://www.youtube.com/@si2" target="_blank" rel="noreferrer" aria-label="Visit my YouTube channel">
+                                    <strong>260k+</strong>
+                                    <span>YouTube channel views ↗</span>
+                                </a>
                             </div>
                             <div>
                                 <strong>Ottawa</strong>
@@ -183,5 +242,6 @@
         </main>
 
         <script src="script.js"></script>
+        <script src="github-activity.js" defer></script>
     </body>
 </html>

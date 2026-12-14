@@ -1,12 +1,13 @@
 // Curated website subset of the canonical career evidence in LifeInfo.md.
 // Update LifeInfo.md first when a date, metric, or core accomplishment changes.
 document.getElementById('year').textContent = new Date().getFullYear()
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const typingWords = ['Shipping', 'Building', 'Debugging', 'Testing']
 const typingEl = document.getElementById('typing-word')
 let typingIndex = 0
 
-setInterval(() => {
+if (!reducedMotion) setInterval(() => {
     typingIndex = (typingIndex + 1) % typingWords.length
     typingEl.animate(
         [
@@ -59,14 +60,16 @@ const experiences = [
         location: 'Waterloo, ON',
         link: 'https://www.uworbital.com/',
         points: [
-            'Built a lossless C/Python binary logging protocol for satellite firmware and ground-station tooling, reducing representative logs from 271 to 69 bytes.',
+            'Built a lossless C/Python binary logging protocol, reducing representative logs from 271 to 69 bytes (75%), validated with 34 automated tests.',
+            'Separately reduced a cross-compiled RM46 development-board firmware image by 2.10% (6,944 bytes) using compile-time logging IDs.',
             'Added stream resynchronization, generated file-ID tables, cross-language golden vectors, runtime-selectable output, and ARM cross-compilation.',
-            'Validated the protocol with 11 GoogleTests and 23 pytest cases, and optimized alarm dequeue from O(n) shifting to O(1) pop.',
+            'Optimized firmware alarm dequeue from O(n) shifting to O(1) pop.',
         ],
         chips: ['C', 'Python', 'ARM', 'Binary Protocols', 'Testing'],
         proofLinks: [
             { label: 'Firmware PR #716', url: 'https://github.com/UWOrbital/obc-firmware/pull/716' },
             { label: 'Ground-station PR #89', url: 'https://github.com/UWOrbital/ground-station/pull/89' },
+            { label: 'Build-size PR #756', url: 'https://github.com/UWOrbital/obc-firmware/pull/756' },
         ],
     },
     {
@@ -76,28 +79,30 @@ const experiences = [
         location: 'Remote',
         link: 'https://deephaven.io/',
         points: [
-            'Built a Java and React system for targeted UI banners with persistent storage, ACL enforcement, group-based resolution, CRUD events, dismissals, and timed expiration.',
-            'Designed 2D splitter-intersection resizing for deeply nested Golden Layout panels, including three- and four-way crossings and nine automated drag tests.',
             'Sharded cross-browser Playwright suites across six jobs, cutting end-to-end CI runtime from 53 to 22 minutes while preserving coverage.',
+            'Built Java/React dashboard administration features for targeted maintenance banners, with access controls, persistent state, and timed expiration.',
+            'Added programmatic sorting and controlled/default filtering across Python APIs, serialized props, TypeScript/React state, and IrisGrid.',
+            'Designed 2D splitter-intersection resizing for deeply nested Golden Layout panels, including three- and four-way crossings and nine automated drag tests.',
         ],
         chips: ['TypeScript', 'React', 'Java', 'Python', 'Playwright'],
         proofLinks: [
             { label: '2D resizing PR #2701', url: 'https://github.com/deephaven/web-client-ui/pull/2701' },
             { label: 'CI PR #1361', url: 'https://github.com/deephaven/deephaven-plugins/pull/1361' },
+            { label: 'Table controls PR #1358', url: 'https://github.com/deephaven/deephaven-plugins/pull/1358' },
         ],
     },
     {
         timeframe: 'Sept 2025 - Dec 2025',
         position: 'Software Engineer Intern',
         company: 'BitGo',
-        location: 'Palo Alto, CA',
+        location: 'Palo Alto, CA (Remote)',
         link: 'https://www.bitgo.com/',
         points: [
-            "Shipped security-critical intent verification preventing blind signing in Wallet Platform's TSS flows.",
-            'Built Prometheus metrics and Grafana dashboards tracking verification failures and improving incident response.',
-            'Implemented feature-flagged rollout and reusable transaction parsing for safe deployment across blockchain protocols.',
+            "Implemented TypeScript transaction-intent verification for Wallet Platform's TSS signing path, with a feature-flagged warning-only rollout.",
+            'Built three Prometheus metrics, six alert conditions, and Grafana instrumentation for verification failures.',
+            'Implemented reusable transaction parsing for intent comparison across blockchain protocols and resolved transaction validation issues.',
         ],
-        chips: ['Security', 'Backend', 'Prometheus', 'Grafana'],
+        chips: ['TypeScript', 'Backend', 'Security', 'Prometheus', 'Grafana'],
     },
     {
         timeframe: 'Jan 2025 - Apr 2025',
@@ -106,17 +111,18 @@ const experiences = [
         location: 'Toronto, ON',
         link: 'https://www.generativemodels.ai/',
         points: [
-            'Built full-stack React/Next.js and FastAPI product with custom editor, GPT co-writing, semantic search, and AI generation.',
-            'Implemented FAISS-backed semantic search over 70k documents with sub-800ms responses.',
+            'Built FastAPI/FAISS semantic search over 70k documents with sub-800ms responses.',
+            'Developed document-grounded RAG combining keyword and semantic retrieval; evaluated answer relevance and grounding with custom Python tests.',
+            'Built React/Next.js product features including a custom editor and GPT co-writing.',
             'Automated Docker-based Airflow ingestion for 900k Amazon product listings.',
         ],
-        chips: ['Next.js', 'FastAPI', 'FAISS', 'Airflow'],
+        chips: ['Python', 'FastAPI', 'FAISS', 'RAG', 'Next.js', 'Airflow'],
     },
     {
         timeframe: 'Oct 2024 - Mar 2025',
-        position: 'Game Developer',
+        position: 'Unity Vehicle Simulation Developer',
         company: 'MOBOTIC GmbH',
-        location: 'Munich, Germany',
+        location: 'Remote',
         link: 'https://github.com/SimonVutov/mobotic2',
         points: [
             'Built Unity/C# simulation features for interactive mobile-robot demos and customer-facing visualization.',
@@ -131,7 +137,7 @@ const projects = [
         name: 'Invariant',
         tech: 'C++17, pybind11, NumPy, CMake',
         date: '2026',
-        link: 'https://github.com/SimonVutov/invariant/tree/codex/release-0.1-hardening',
+        link: 'https://github.com/SimonVutov/invariant',
         description:
             'Reusable C++ numerical library with QR least-squares solving, NumPy-compatible Python bindings, packaging, CMake installation, and 13-job cross-platform CI.',
     },
@@ -139,9 +145,17 @@ const projects = [
         name: 'CPPNN',
         tech: 'C++, Python, Image Classification, Invariant',
         date: '2025',
-        link: 'https://github.com/SimonVutov/CPPNN/tree/codex/polish-invariant-integration',
+        link: 'https://github.com/SimonVutov/CPPNN',
         description:
-            'C++ neural-network training plus an Invariant-backed CIFAR-10 pipeline: 91.16% MNIST test accuracy after five epochs and 54.14% CIFAR-10 test accuracy.',
+            'C++ neural-network training reached 91.16% MNIST test accuracy after five epochs. A separate Invariant-backed Python classifier reached 54.14% CIFAR-10 test accuracy.',
+    },
+    {
+        name: 'miniGPT',
+        tech: 'Python, PyTorch, Transformers, Testing',
+        date: 'Aug 2024',
+        link: 'https://github.com/SimonVutov/miniGPT',
+        description:
+            '479K-parameter decoder-only PyTorch transformer with causal attention and resumable training checkpoints. Reduced Tiny Shakespeare held-out cross-entropy from 5.53 to 2.17 over 1,000 steps.',
     },
     {
         name: 'SimpleCar2',
@@ -149,15 +163,10 @@ const projects = [
         date: 'Aug 2025',
         link: 'https://github.com/SimonVutov/SimpleCar2',
         description:
-            'Vehicle physics simulation with custom suspension, tire traction, torque curves, gear ratios, RPM calculations, and a 50k+ view technical tutorial.',
-    },
-    {
-        name: 'miniGPT',
-        tech: 'Python, PyTorch, Transformers, Testing',
-        date: 'Aug 2024',
-        link: 'https://github.com/SimonVutov/miniGPT/tree/codex/portfolio-polish',
-        description:
-            '479K-parameter causal transformer with reproducible CPU checkpoint resumption; reduced Tiny Shakespeare held-out cross-entropy from 5.53 to 2.17 over 1,000 steps.',
+            'Custom suspension, tire traction, and drivetrain models with torque curves, gear ratios, and RPM calculations. My Unity vehicle-physics technical tutorials have 100k+ combined YouTube views.',
+        proofLinks: [
+            { label: 'Watch the car-physics tutorial', url: 'https://www.youtube.com/watch?v=-8mOpC7A_jo' },
+        ],
     },
 ]
 
@@ -170,11 +179,11 @@ const contributions = [
         link: 'https://github.com/UWOrbital/obc-firmware/pull/716',
     },
     {
-        eyebrow: 'Deephaven · TypeScript',
-        title: 'Nested 2D panel resizing',
-        result: '9 drag tests',
-        description: 'Made a single interaction resize perpendicular splitters atomically across deeply nested three- and four-way intersections.',
-        link: 'https://github.com/deephaven/web-client-ui/pull/2701',
+        eyebrow: 'UW Orbital · C / ARM',
+        title: 'Smaller firmware build',
+        result: '6,944 bytes saved',
+        description: 'Reduced the cross-compiled RM46 development-board image by 2.10% using compile-time logging IDs.',
+        link: 'https://github.com/UWOrbital/obc-firmware/pull/756',
     },
     {
         eyebrow: 'Deephaven · CI/CD',
@@ -284,6 +293,19 @@ function renderProjects(items) {
 
         top.append(title, link)
         card.append(top, rule, meta, description)
+        if (project.proofLinks?.length) {
+            const proof = document.createElement('div')
+            proof.className = 'proof-links'
+            project.proofLinks.forEach((item) => {
+                const anchor = document.createElement('a')
+                anchor.href = item.url
+                anchor.target = '_blank'
+                anchor.rel = 'noreferrer'
+                anchor.textContent = `${item.label} ↗`
+                proof.appendChild(anchor)
+            })
+            card.appendChild(proof)
+        }
         mount.appendChild(card)
     })
 }
@@ -328,12 +350,14 @@ const revealObserver = new IntersectionObserver(
     { threshold: 0.12 }
 )
 
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
+document.querySelectorAll('.reveal').forEach((el) => {
+    if (reducedMotion) el.classList.add('is-visible')
+    else revealObserver.observe(el)
+})
 
 const canvas = document.getElementById('stars')
 const ctx = canvas.getContext('2d')
 let stars = []
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function resizeStars() {
     const ratio = window.devicePixelRatio || 1
@@ -371,7 +395,10 @@ function drawStars() {
 
 resizeStars()
 drawStars()
-window.addEventListener('resize', resizeStars)
+window.addEventListener('resize', () => {
+    resizeStars()
+    if (reducedMotion) drawStars()
+})
 
 function createShootingStar() {
     if (reducedMotion) return

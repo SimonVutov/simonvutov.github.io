@@ -48,6 +48,16 @@ a {
     text-decoration: none;
 }
 
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+section[id] {
+    scroll-margin-top: 28px;
+}
+
 p,
 h1,
 h2,
@@ -133,6 +143,7 @@ main {
 .availability span {
     width: 8px;
     height: 8px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: #6ee7b7;
     box-shadow: 0 0 0 5px rgba(110, 231, 183, 0.1), 0 0 16px rgba(110, 231, 183, 0.7);
@@ -210,6 +221,46 @@ main {
     border-color: rgba(57, 189, 248, 0.8);
     background: rgba(57, 189, 248, 0.1);
     transform: translateY(-2px);
+}
+
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.section-nav-label {
+    margin-right: 5px;
+    font-weight: 600;
+}
+
+.section-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #e7edf7;
+    font-size: 0.84rem;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.section-nav a:hover {
+    color: var(--accent);
+    border-color: rgba(57, 189, 248, 0.8);
+    background: rgba(57, 189, 248, 0.1);
+}
+
+.stat-link:hover span {
+    color: var(--accent);
 }
 
 .scroll-cue {
@@ -519,6 +570,11 @@ main {
 }
 
 .project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
     color: var(--faint);
     font-weight: 800;
 }
@@ -557,6 +613,7 @@ main {
 
 .stats strong {
     display: block;
+    overflow-wrap: anywhere;
     color: #fff;
     font-size: clamp(1.5rem, 4vw, 2.1rem);
     line-height: 1;
@@ -566,6 +623,74 @@ main {
     display: block;
     margin-top: 8px;
     color: var(--muted);
+}
+
+.github-activity-status {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+.github-activity-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.github-activity-item {
+    min-width: 0;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    background: rgba(21, 20, 25, 0.86);
+    transition: border-color 180ms ease, background 180ms ease;
+}
+
+.github-activity-item:hover {
+    border-color: rgba(57, 189, 248, 0.54);
+    background: rgba(24, 24, 31, 0.95);
+}
+
+.github-activity-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 22px;
+    border-radius: 12px;
+}
+
+.github-activity-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.github-activity-type {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.github-activity-repo {
+    display: block;
+    margin-top: 3px;
+    font-size: 1rem;
+}
+
+.github-activity-detail {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.github-activity-date {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    white-space: nowrap;
 }
 
 .contact {
@@ -606,6 +731,11 @@ footer {
         font-size: clamp(1.85rem, 9vw, 3rem);
     }
 
+    .section-nav-label {
+        flex-basis: 100%;
+        margin-right: 0;
+    }
+
     .intro,
     .split {
         grid-template-columns: 1fr;
@@ -613,6 +743,18 @@ footer {
 
     .section-head {
         display: block;
+    }
+
+    .section-head > .section-link {
+        display: inline-block;
+        margin-top: 12px;
+    }
+
+    .github-activity-link {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 18px;
     }
 
     .timeline {
