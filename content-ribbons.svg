@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 3200" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="left" x1="-50" y1="0" x2="240" y2="3200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7657ef"/>
+      <stop offset=".24" stop-color="#d45b9c"/>
+      <stop offset=".48" stop-color="#637bda"/>
+      <stop offset=".73" stop-color="#3b98b7"/>
+      <stop offset="1" stop-color="#a368d0"/>
+    </linearGradient>
+    <linearGradient id="right" x1="1520" y1="0" x2="1390" y2="3200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#387baf"/>
+      <stop offset=".28" stop-color="#7862d5"/>
+      <stop offset=".54" stop-color="#d0609b"/>
+      <stop offset=".8" stop-color="#6556ba"/>
+      <stop offset="1" stop-color="#3a9dbe"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round">
+    <path d="M-190-100C480 160 90 470-50 730S370 1120 155 1510-120 1840 90 2200 260 2700-100 3300" stroke="url(#left)" stroke-width="250" opacity=".23"/>
+    <path d="M-190-100C480 160 90 470-50 730S370 1120 155 1510-120 1840 90 2200 260 2700-100 3300" stroke="url(#left)" stroke-width="142" opacity=".32"/>
+    <path d="M-165-100C505 160 115 470-25 730S395 1120 180 1510-95 1840 115 2200 285 2700-75 3300" stroke="url(#left)" stroke-width="2" opacity=".55"/>
+    <path d="M-90-100C580 160 190 470 50 730S470 1120 255 1510-20 1840 190 2200 360 2700 0 3300" stroke="url(#left)" stroke-width="1" opacity=".22"/>
+    <path d="M1740-80C1160 250 1690 610 1490 1000S1410 1510 1650 1790 1310 2350 1510 2690 1730 3020 1580 3300" stroke="url(#right)" stroke-width="280" opacity=".2"/>
+    <path d="M1740-80C1160 250 1690 610 1490 1000S1410 1510 1650 1790 1310 2350 1510 2690 1730 3020 1580 3300" stroke="url(#right)" stroke-width="155" opacity=".3"/>
+    <path d="M1710-80C1130 250 1660 610 1460 1000S1380 1510 1620 1790 1280 2350 1480 2690 1700 3020 1550 3300" stroke="url(#right)" stroke-width="2" opacity=".5"/>
+    <path d="M1640-80C1060 250 1590 610 1390 1000S1310 1510 1550 1790 1210 2350 1410 2690 1630 3020 1480 3300" stroke="url(#right)" stroke-width="1" opacity=".2"/>
+  </g>
+</svg>
